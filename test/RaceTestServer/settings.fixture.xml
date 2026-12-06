@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Settings version="1.8.17">
+  <HotkeyProfiles>
+    <HotkeyProfile name="Default">
+      <SplitKey>NumPad1</SplitKey>
+      <ResetKey>NumPad3</ResetKey>
+      <SkipKey>NumPad2</SkipKey>
+      <UndoKey>NumPad8</UndoKey>
+      <PauseKey />
+      <ToggleGlobalHotkeys />
+      <SwitchComparisonPrevious>NumPad4</SwitchComparisonPrevious>
+      <SwitchComparisonNext>NumPad6</SwitchComparisonNext>
+      <GlobalHotkeysEnabled>False</GlobalHotkeysEnabled>
+      <DeactivateHotkeysForOtherPrograms>False</DeactivateHotkeysForOtherPrograms>
+      <DoubleTapPrevention>False</DoubleTapPrevention>
+      <HotkeyDelay>0</HotkeyDelay>
+      <AllowGamepadsAsHotkeys>False</AllowGamepadsAsHotkeys>
+    </HotkeyProfile>
+  </HotkeyProfiles>
+  <WarnOnReset>False</WarnOnReset>
+  <RaceViewer>SpeedRunsLive</RaceViewer>
+  <RecentLayouts />
+  <RecentSplits />
+  <ComparisonGeneratorStates />
+  <ActiveAutoSplitters />
+  <RaceProviderPlugins>
+    <Plugin name="LiveSplit.TheRun.Races.dll" enabled="True">
+      <SynchronizeTimerWithRaceStart>false</SynchronizeTimerWithRaceStart>
+    </Plugin>
+    <Plugin name="SRL" enabled="False" />
+  </RaceProviderPlugins>
+</Settings>

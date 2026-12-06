@@ -1,0 +1,127 @@
+[
+  {
+    "name": "finish times then runners then recent DNF",
+    "race": {"category":"Any%","participants":[
+      {"user":"slow","status":"confirmed","finalTime":51000},
+      {"user":"dnfOld","status":"abandoned","abandondedAtDate":"2026-12-01T00:00:01Z"},
+      {"user":"running","status":"started","liveData":{"totalSplits":10,"currentSplitIndex":8,"currentTime":48000}},
+      {"user":"fast","status":"finished","finalTime":50000},
+      {"user":"dnfNew","status":"abandoned","abandondedAtDate":"2026-12-01T00:00:02Z"}
+    ]},
+    "order":["fast","slow","running","dnfNew","dnfOld"],"user":"running","place":3
+  },
+  {
+    "name":"live data before join time",
+    "race":{"category":"Any%","participants":[
+      {"user":"late","status":"ready","joinedAtDate":"2026-12-01T00:03:00Z"},
+      {"user":"early","status":"ready","joinedAtDate":"2026-12-01T09:01:00+09:00"},
+      {"user":"live","status":"started","liveData":{"totalSplits":10,"currentSplitIndex":0,"currentTime":1000}}
+    ]},
+    "order":["live","early","late"],"user":"early","place":2
+  },
+  {
+    "name":"both estimates take priority over split progress",
+    "race":{"category":"Any%","participants":[
+      {"user":"further","status":"started","liveData":{"totalSplits":10,"currentSplitIndex":8,"currentTime":40500,"estimatedFinishTime":50005.5}},
+      {"user":"faster","status":"started","liveData":{"totalSplits":12,"currentSplitIndex":6,"currentTime":37000,"estimatedFinishTime":50005.1}}
+    ]},
+    "order":["faster","further"],"user":"faster","place":1
+  },
+  {
+    "name":"one estimate and equal split count",
+    "race":{"category":"Any%","participants":[
+      {"user":"estimate","status":"started","liveData":{"totalSplits":10,"currentSplitIndex":3,"currentTime":20000,"estimatedFinishTime":40000}},
+      {"user":"further","status":"started","liveData":{"totalSplits":10,"currentSplitIndex":4,"currentTime":24000}}
+    ]},
+    "order":["further","estimate"],"user":"estimate","place":2
+  },
+  {
+    "name":"one estimate and different split count",
+    "race":{"category":"Any%","participants":[
+      {"user":"further","status":"started","liveData":{"totalSplits":12,"currentSplitIndex":6,"currentTime":24000}},
+      {"user":"estimate","status":"started","liveData":{"totalSplits":10,"currentSplitIndex":3,"currentTime":20000,"estimatedFinishTime":40000}}
+    ]},
+    "order":["estimate","further"],"user":"further","place":2
+  },
+  {
+    "name":"split index then elapsed milliseconds",
+    "race":{"category":"Any%","participants":[
+      {"user":"behind","status":"started","liveData":{"totalSplits":10,"currentSplitIndex":3,"currentTime":19000}},
+      {"user":"slow","status":"started","liveData":{"totalSplits":10,"currentSplitIndex":4,"currentTime":24400,"estimatedFinishTime":0}},
+      {"user":"fast","status":"started","liveData":{"totalSplits":10,"currentSplitIndex":4,"currentTime":24000,"estimatedFinishTime":null}}
+    ]},
+    "order":["fast","slow","behind"],"user":"behind","place":3
+  },
+  {
+    "name":"incomparable split counts fall back to join time",
+    "race":{"category":"Any%","participants":[
+      {"user":"late","status":"started","joinedAtDate":"2026-12-01T00:02:00Z","liveData":{"totalSplits":12,"currentSplitIndex":6,"currentTime":24000}},
+      {"user":"early","status":"started","joinedAtDate":"2026-12-01T00:01:00Z","liveData":{"totalSplits":10,"currentSplitIndex":3,"currentTime":20000}}
+    ]},
+    "order":["early","late"],"user":"late","place":2
+  },
+  {
+    "name":"strict sixty-second early-run threshold",
+    "race":{"category":"Any%","startTime":"1970-01-01T00:02:00Z","participants":[
+      {"user":"tooEarly","status":"started","liveData":{"startedAt":59999,"totalSplits":10,"currentSplitIndex":9,"currentTime":20000}},
+      {"user":"boundary","status":"started","liveData":{"startedAt":60000,"totalSplits":10,"currentSplitIndex":2,"currentTime":30000}}
+    ]},
+    "order":["boundary","tooEarly"],"user":"tooEarly","place":2
+  },
+  {
+    "name":"both early runs are a stable tie",
+    "race":{"category":"Any%","startTime":"1970-01-01T00:02:00Z","participants":[
+      {"user":"zFirst","status":"started","liveData":{"startedAt":15000,"totalSplits":10,"currentSplitIndex":1,"currentTime":20000}},
+      {"user":"aSecond","status":"started","liveData":{"startedAt":59000,"totalSplits":10,"currentSplitIndex":9,"currentTime":10000}}
+    ]},
+    "order":["zFirst","aSecond"],"user":"aSecond","place":2
+  },
+  {
+    "name":"602 uses the 400-split threshold and ordinal username",
+    "race":{"category":"602 Stars","participants":[
+      {"user":"alpha","status":"started","liveData":{"totalSplits":399,"currentSplitIndex":320,"currentTime":12000,"estimatedFinishTime":13000}},
+      {"user":"full","status":"started","liveData":{"totalSplits":400,"currentSplitIndex":20,"currentTime":17000,"estimatedFinishTime":900000}},
+      {"user":"Zoo","status":"started","liveData":{"totalSplits":12,"currentSplitIndex":0,"currentTime":60000}}
+    ]},
+    "order":["full","Zoo","alpha"],"user":"Zoo","place":2
+  },
+  {
+    "name":"equal finals keep distinct row numbers and input order",
+    "race":{"category":"Any%","isTeamRace":true,"teams":[{"name":"Other","members":["first"]},{"name":"My team","members":["second"]}],"participants":[
+      {"user":"first","status":"confirmed","finalTime":50000},
+      {"user":"second","status":"confirmed","finalTime":50000},
+      {"user":"dnf","status":"abandoned"}
+    ]},
+    "order":["first","second","dnf"],"user":"second","place":2
+  },
+  {
+    "name":"zero and null finals are absent and Date(null) is epoch",
+    "race":{"category":"Any%","participants":[
+      {"user":"zero","status":"ready","finalTime":0,"joinedAtDate":"2026-12-01T00:00:00Z"},
+      {"user":"null","status":"ready","finalTime":null,"joinedAtDate":null}
+    ]},
+    "order":["null","zero"],"user":"null","place":1
+  },
+  {
+    "name":"invalid time or missing fields cannot give the runner a known place",
+    "race":{"category":"Any%","participants":[
+      {"user":"invalid","status":"started","liveData":{"totalSplits":10,"currentSplitIndex":3,"currentTime":"invalid"}},
+      {"user":"unknown","status":"started","liveData":{"totalSplits":10,"currentSplitIndex":3}}
+    ]},
+    "order":["invalid","unknown"],"user":"invalid","place":null
+  },
+  {
+    "name":"missing user has no rank",
+    "race":{"category":"Any%","participants":[{"user":"other","status":"started"}]},
+    "order":["other"],"user":"absent","place":null
+  },
+  {
+    "name":"non-transitive mixed estimates and split counts",
+    "race":{"category":"Any%","participants":[
+      {"user":"a","status":"started","liveData":{"totalSplits":10,"currentSplitIndex":3,"currentTime":4000,"estimatedFinishTime":20000}},
+      {"user":"b","status":"started","liveData":{"totalSplits":12,"currentSplitIndex":3,"currentTime":6000,"estimatedFinishTime":18000}},
+      {"user":"c","status":"started","liveData":{"totalSplits":12,"currentSplitIndex":4,"currentTime":8000}}
+    ]},
+    "order":["a","c","b"],"officialOrder":["c","b","a"],"user":"a","place":1
+  }
+]

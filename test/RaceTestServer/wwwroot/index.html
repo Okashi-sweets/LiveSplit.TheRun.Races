@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local race test</title>
+  <link rel="stylesheet" href="/lab.css">
+  <script src="/lab.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Local race test</h1>
+    <nav><a href="/">Controls</a><a href="/races">Race list</a><a href="/races/create">Create race</a></nav>
+  </header>
+  <main>
+    <p id="error" role="alert" hidden></p>
+    <section id="create-panel" hidden>
+      <h2>Create race</h2>
+      <form id="create-form">
+        <label>Name <input id="race-name" maxlength="100" value="Local practice"></label>
+        <label><input id="race-visible" type="checkbox" checked> Public listing</label>
+        <label><input id="race-team" type="checkbox"> Team race fixture</label>
+        <button id="create" type="submit">Create race</button>
+      </form>
+    </section>
+    <section id="lobby-panel" hidden>
+      <h2>Rooms</h2>
+      <ul id="lobby"></ul>
+    </section>
+    <section id="room-panel" hidden>
+      <h2 id="room-title">Room</h2>
+      <label id="picker" hidden>Room <select id="room"></select></label>
+      <p id="room-status"></p>
+      <p id="race-clock"></p>
+      <div id="room-actions" class="controls" hidden>
+        <label>Countdown (s) <input id="seconds" type="number" min="0" max="60" value="30"></label>
+        <button data-action="countdown">Set countdown</button>
+        <label><input id="auto-start" type="checkbox"> Auto-start when all are ready</label>
+        <button data-action="start">Start race</button>
+        <button data-action="cancel">Cancel countdown</button>
+        <button data-action="finish">Finish race</button>
+        <button data-action="abort">Abort race</button>
+        <button data-action="reset">Reset room</button>
+        <button data-action="remove">Remove room (404)</button>
+      </div>
+      <h3>TestRunner</h3>
+      <div class="controls" id="self-actions">
+        <button id="join" data-self="joined">Join</button>
+        <button id="leave" data-self="unjoined">Leave</button>
+        <button id="ready" data-self="ready">Ready</button>
+        <button id="unready" data-self="joined">Unready</button>
+        <label>Final time (ms) <input id="self-final" type="number" min="0" placeholder="Automatic"></label>
+        <button data-self="finished">Finish</button>
+        <button data-self="confirmed">Confirm</button>
+        <button data-self="abandoned">Abandon</button>
+        <button data-self="undo-finish">Undo finish</button>
+        <button data-self="undo-confirm">Undo confirm</button>
+        <button data-self="undo-abandon">Undo abandon</button>
+      </div>
+      <h3>Participants</h3>
+      <div class="table-box">
+        <table>
+          <thead id="participants-head"></thead>
+          <tbody id="participants"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="faults" hidden>
+      <h2>Connection and delivery</h2>
+      <div class="controls">
+        <button data-action="disconnect">Disconnect WebSocket</button>
+        <button data-action="reconnect">Allow reconnect</button>
+        <label>Delay (ms) <input id="delay" type="number" min="0" max="90000" value="500"></label>
+        <button data-action="delay-event">Delay next event</button>
+        <button data-action="delay-http">Delay next HTTP request</button>
+        <label>HTTP status <select id="http-status"><option>500</option><option>503</option><option>404</option></select></label>
+        <button data-action="fail-http">Fail next HTTP request</button>
+        <label><input id="empty-list" type="checkbox"> Empty public list</label>
+        <button data-action="duplicate">Duplicate last event</button>
+        <button data-action="unknown">Send unknown event</button>
+        <button data-action="invalid">Send invalid JSON</button>
+        <button data-action="message">Send message</button>
+      </div>
+      <p id="counts"></p>
+      <h3>Recent traffic</h3>
+      <pre id="log"></pre>
+    </section>
+  </main>
+</body>
+</html>

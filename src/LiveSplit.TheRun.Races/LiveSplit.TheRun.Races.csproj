@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Version>1.0.0-beta</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <LiveSplitDir Condition="'$(LiveSplitDir)' == ''">$(MSBuildThisFileDirectory)../../.test/LiveSplit_1.8.37</LiveSplitDir>
+    <TargetFrameworkRootPath Condition="'$(TargetFrameworkRootPath)' == '' And Exists('$(MSBuildThisFileDirectory)../../.test/net481/build/.NETFramework/v4.8.1/RedistList/FrameworkList.xml')">$(MSBuildThisFileDirectory)../../.test/net481/build/</TargetFrameworkRootPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Diagnostic'">
+    <DefineConstants>$(DefineConstants);RACE_DIAGNOSTIC</DefineConstants>
+    <Version>$(Version)-diagnostic</Version>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'LocalRaceTest'">
+    <DefineConstants>$(DefineConstants);LOCAL_RACE_TEST</DefineConstants>
+    <Version>$(Version)-local</Version>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="LiveSplit.Core" HintPath="$(LiveSplitDir)/LiveSplit.Core.dll" Private="false" />
+    <Reference Include="UpdateManager" HintPath="$(LiveSplitDir)/UpdateManager.dll" Private="false" />
+    <Reference Include="System.Memory" HintPath="$(LiveSplitDir)/System.Memory.dll" Private="false" />
+    <Reference Include="System.Text.Json" HintPath="$(LiveSplitDir)/System.Text.Json.dll" Private="false" />
+    <Reference Include="Microsoft.Web.WebView2.Core" HintPath="$(LiveSplitDir)/Components/Microsoft.Web.WebView2.Core.dll" Private="false" />
+    <Reference Include="Microsoft.Web.WebView2.WinForms" HintPath="$(LiveSplitDir)/Components/Microsoft.Web.WebView2.WinForms.dll" Private="false" />
+    <InternalsVisibleTo Include="Phase2Verification" />
+    <None Include="../../THIRD-PARTY-NOTICES.txt;../../licenses/*.txt" Link="licenses/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckLiveSplitReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(LiveSplitDir)/LiveSplit.Core.dll') Or !Exists('$(LiveSplitDir)/UpdateManager.dll') Or !Exists('$(LiveSplitDir)/Components/Microsoft.Web.WebView2.Core.dll') Or !Exists('$(LiveSplitDir)/Components/Microsoft.Web.WebView2.WinForms.dll')"
+           Text="Extract LiveSplit 1.8.37 to .test/LiveSplit_1.8.37 or set the LiveSplitDir MSBuild property." />
+  </Target>
+</Project>
